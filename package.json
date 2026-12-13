@@ -1,0 +1,18 @@
+{
+  "name": "manyfold-public",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && wrangler dev --port 8787",
+    "check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy",
+    "compile": "sh compile.sh"
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "1.4.0",
+    "esbuild": "0.28.2",
+    "mediabunny": "1.66.7",
+    "wrangler": "4.173.1"
+  }
+}

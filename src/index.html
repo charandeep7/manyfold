@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f8f4">
+<title>Manyfold — Portrait mosaic studio</title>
+<meta name="description" content="Turn two photos into a portrait made of 10,000 tiny cutouts. Export a high-resolution print or a 15-second reveal.">
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.6 4.7q0-2.5 2.3-1.1L20 10.7q1.9 1.3 0 2.6L8.9 20.4q-2.3 1.5-2.3-1.1z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.7M12 17h.01" /></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14q0 2 2 2h14M2 6h14q2 0 2 2v14"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h16l-4-4m4 12H4l4 4"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="M4 18l4-4 3 3 5-6 5 5"/></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3q1-.5 1 .7v8.6q0 1.2-1 .7l-5-3Z"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+ <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.3 10a8.4 8.4 0 1 1 .7 6"/></symbol>
+ <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m4 3 16 9-7 1.7L10 21Z"/></symbol>
+</defs>
+</svg>
+<header><nav>
+ <a class="brand" href="/" aria-label="Manyfold home"><img src="/mark.svg" alt="" width="36" height="36">Manyfold</a>
+ <div class="nav-actions">
+  <button id="how"><svg><use href="#i-help"/></svg>How it works</button>
+  <button id="example"><svg><use href="#i-play"/></svg>Watch demo</button>
+ </div>
+</nav></header>
+<main>
+ <div class="composer">
+   <div class="intro">
+    <h1>One portrait.<br><em>10,000 faces.</em></h1>
+    <p>Choose a face to repeat and a portrait to recreate. Export your mosaic as an image or video.</p>
+   </div>
+   <section aria-label="Upload photos" class="photos">
+    <div id="inputs">
+     <div class="slot" id="source"></div>
+     <button id="swap" title="Swap source and target" aria-label="Swap source and target"><svg><use href="#i-swap"/></svg></button>
+     <div class="slot" id="target"></div>
+    </div>
+    <div class="meta"><span>JPG, PNG or WebP · 20 MB each</span><button id="reset">Use example</button></div>
+    <p id="feedback" role="alert" hidden></p>
+   </section>
+   <section class="export">
+    <div class="export-row"><h2>Export as</h2><span id="spec">10,800 × 10,800 px</span></div>
+    <div class="switch" role="group" aria-label="Output format">
+     <button data-type="portrait" aria-pressed="true"><svg><use href="#i-image"/></svg>Image</button>
+     <button data-type="video" aria-pressed="false"><svg><use href="#i-video"/></svg>Video <small>15s</small></button>
+    </div>
+    <button class="primary" id="create">Create mosaic <svg><use href="#i-right"/></svg></button>
+    <a class="primary" id="download" hidden download><svg><use href="#i-download"/></svg><span>Download image</span></a>
+    <div class="task" hidden>
+     <div role="progressbar" aria-label="Render progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+     <div><span id="step" role="status">Creating mosaic</span><button id="cancel">Cancel</button></div>
+    </div>
+    <p class="privacy"><svg><use href="#i-lock"/></svg>Your photos stay on your device</p>
+   </section>
+ </div>
+ <section id="stage" aria-label="Mosaic preview">
+   <div id="artwork" tabindex="0" aria-label="Drag the magnifier or use arrow keys to see the faces">
+    <img id="preview" alt="Example mosaic portrait formed from 10,000 cutouts" src="/sample/preview.jpg" draggable="false">
+    <canvas id="lens" width="640" height="640" aria-hidden="true"></canvas>
+    <div id="stamp"><i></i><span>Example</span></div>
+    <button id="expand" class="round" aria-label="Expand preview" title="Expand preview"><svg><use href="#i-expand"/></svg></button>
+    <div id="veil" hidden><div><img src="/mark.svg" alt="">Arranging 10,000 cutouts…</div></div>
+   </div>
+   <div id="tools">
+    <button id="glass" aria-pressed="true" title="Toggle magnifier"><svg><use href="#i-zoom"/></svg>Magnifier</button>
+    <div class="zoom">
+     <button id="less" title="Zoom out" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+     <button id="level" title="Reset zoom" aria-label="Reset zoom">100%</button>
+     <button id="more" title="Zoom in" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+    </div>
+   </div>
+   <button id="play-result" hidden><svg><use href="#i-play"/></svg>Play reveal</button>
+ </section>
+</main>
+<dialog id="help">
+ <form method="dialog"><button aria-label="Close" class="round close"><svg><use href="#i-close"/></svg></button></form>
+ <h2>How it works</h2>
+ <div class="explain"><img src="/sample/source.jpg" alt=""><div><h3>Choose a source photo</h3><p>Pick a clear, front-facing portrait. We cut out the face and repeat it 10,000 times.</p></div></div>
+ <div class="explain"><img src="/sample/target.jpg" alt=""><div><h3>Frame the target</h3><p>Choose the portrait you want to recreate. Crop it to a square and keep the face large in the frame.</p></div></div>
+ <div class="explain"><img src="/sample/preview.jpg" alt=""><div><h3>Make it yours</h3><p>Drag the magnifier to inspect the tiny faces. Download a high-resolution JPG or a 15-second MP4 with music and a zoom-out reveal. For video, use a recent browser with MP4 encoding. Keep the tab open until your file is ready.</p></div></div>
+ <p class="credits"><a href="/credits.txt" target="_blank" rel="noopener">Software credits</a></p>
+ <form method="dialog"><button class="primary">Got it <svg><use href="#i-check"/></svg></button></form>
+</dialog>
+<dialog id="movie">
+ <form method="dialog"><button aria-label="Close video" class="round close"><svg><use href="#i-close"/></svg></button></form>
+ <video controls playsinline preload="none" aria-label="Mosaic video"></video>
+</dialog>
+<dialog id="crop">
+ <form method="dialog"><button aria-label="Close" class="round close"><svg><use href="#i-close"/></svg></button></form>
+ <h2>Frame your photo</h2>
+ <p>Drag to move the photo. Use the slider to zoom.</p>
+ <div class="crop-window"><canvas width="840" height="840" id="crop-canvas" tabindex="0" aria-label="Drag or use the arrow keys to reposition the photo"></canvas></div>
+ <div class="adjust"><svg><use href="#i-minus"/></svg><input type="range" aria-label="Crop zoom" min="1" max="14" step="0.01"><svg><use href="#i-plus"/></svg></div>
+ <div class="options">
+  <label id="matte"><input type="checkbox" checked>Remove background</label>
+  <select id="faces" aria-label="Choose face"></select>
+  <button id="reframe"><svg><use href="#i-reset"/></svg>Reset</button>
+ </div>
+ <button id="save" class="primary">Apply crop <svg><use href="#i-check"/></svg></button>
+</dialog>
+<dialog id="full" aria-label="Expanded mosaic"></dialog>
+</body></html>

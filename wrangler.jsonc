@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "manyfold",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "manyfold.charandeep.net", "custom_domain": true }],
+  "assets": { "directory": "./dist", "not_found_handling": "none" },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.01,
+    "traces": {"enabled": true, "head_sampling_rate": 0.01}
+  }
+}

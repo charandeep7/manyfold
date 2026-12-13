@@ -1,0 +1,12 @@
+Manyfold
+
+The example portraits are fictional, AI-generated faces. All music, clicks and placement sounds were synthesized for this project.
+
+This software is based in part on the work of the Independent JPEG Group.
+
+MediaPipe Tasks Vision and models by Google
+License and notices are available in /vision/LICENSE.txt and /vision/NOTICE.txt.
+The app loads both models locally from this site. Its content security policy restricts network connections to this origin and local blobs.
+
+MediaBunny 1.66.7 is used under the Mozilla Public License 2.0.
+See /mediabunny-license.txt and https://www.npmjs.com/package/mediabunny/v/1.66.7 for the license and source.
